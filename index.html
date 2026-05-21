@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Portfolio - Lê Nam Khánh</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- GENERAL STYLES & VARIABLES --- */
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --primary: #38bdf8;
+            --primary-hover: #0ea5e9;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #a855f7;
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* --- NAVIGATION BAR --- */
+        navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* --- SECTIONS MAIN LAYOUT --- */
+        section {
+            padding: 6rem 10% 4rem 10%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* --- HERO / COVER SECTION --- */
+        #hero {
+            background: radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.15) 0%, transparent 50%), var(--bg-dark);
+            text-align: center;
+            align-items: center;
+            padding-top: 2rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 30px rgba(56, 189, 248, 0.2);
+        }
+
+        .hero-info {
+            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: inline-block;
+        }
+
+        .hero-info span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* --- INTRO SECTION --- */
+        #introduction .intro-box {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            max-width: 900px;
+        }
+
+        .intro-text {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+        }
+
+        .intro-text mark {
+            background: none;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .highlight-blue {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* --- PROJECTS SECTIONS BAR --- */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-color: rgba(56, 189, 248, 0.2);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .rule-box {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 1rem;
+            border-left: 4px solid var(--primary);
+            border-radius: 4px;
+            margin-top: 1rem;
+            font-family: monospace;
+        }
+
+        /* --- TABLE STYLE (BÀI 2) --- */
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 1rem 1.5rem;
+            text-align: left;
+        }
+
+        th {
+            background-color: rgba(56, 189, 248, 0.1);
+            color: var(--primary);
+            font-weight: 600;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        tr:last-child {
+            border-bottom: none;
+        }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .badge.high { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+        .badge.medium { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+
+        /* --- GRID 3 COLUMNS (BÀI 4) --- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        /* --- AI CREATIVE (BÀI 5) --- */
+        .ai-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .ai-img-placeholder {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .ai-mock-graphic {
+            width: 100%;
+            max-width: 320px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        /* --- ETHICS LIST (BÀI 6) --- */
+        .ethics-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .ethics-item {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 12px;
+            border-top: 4px solid var(--primary);
+        }
+
+        .ethics-item i {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* --- CHARTS / PROGRESS BAR (HIỆU QUẢ) --- */
+        .analytics-box {
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: 16px;
+            max-width: 800px;
+        }
+
+        .bar-group {
+            margin-bottom: 2rem;
+        }
+
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .bar-bg {
+            background: rgba(255,255,255,0.05);
+            height: 12px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            height: 100%;
+            border-radius: 10px;
+        }
+
+        .chart-note {
+            font-style: italic;
+            color: var(--text-muted);
+            margin-top: 1.5rem;
+            display: block;
+        }
+
+        /* --- QUOTE BLOCK --- */
+        .quote-section {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        .quote-text {
+            font-size: 1.8rem;
+            font-weight: 500;
+            font-style: italic;
+            color: var(--text-main);
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+
+        .quote-author {
+            color: var(--text-muted);
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        /* --- CONTACT FOOTER --- */
+        #contact {
+            min-height: auto;
+            padding: 5rem 10%;
+            background: #0b0f19;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .contact-container h2 {
+            font-size: 2.5rem;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            margin: 2rem 0;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        .contact-info p {
+            margin: 0.5rem 0;
+        }
+
+        .contact-info strong {
+            color: var(--primary);
+        }
+
+        footer {
+            margin-top: 3rem;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.2);
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.8rem; }
+            .nav-links { display: none; } /* Đơn giản hóa trên mobile */
+            .ai-layout { grid-template-columns: 1fr; gap: 2rem; }
+            section { padding: 5rem 5% 3rem 5%; }
+            .quote-text { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <navbar>
+        <div class="logo">Digital Portfolio</div>
+        <ul class="nav-links">
+            <li><a href="#hero">Trang đầu</a></li>
+            <li><a href="#introduction">Lời mở đầu</a></li>
+            <li><a href="#projects-1">Dự án 1-3</a></li>
+            <li><a href="#projects-2">Dự án 4-6</a></li>
+            <li><a href="#efficiency">Hiệu quả</a></li>
+            <li><a href="#contact">Liên hệ</a></li>
+        </ul>
+    </navbar>
+
+    <section id="hero">
+        <p class="hero-subtitle">Nhập môn Công nghệ số & AI</p>
+        <h1 class="hero-title">DIGITAL PORTFOLIO</h1>
+        <div class="hero-info">
+            <p>Sinh viên: <span>Lê Nam Khánh</span> &nbsp;|&nbsp; MSSV: <span>25020217</span></p>
+            <p style="font-size: 0.95rem; margin-top: 0.5rem; color: var(--text-muted);">Trường Đại học Công nghệ - ĐHQGHN</p>
+        </div>
+    </section>
+
+    <section id="introduction">
+        <h2 class="section-title">Lời mở đầu</h2>
+        <div class="intro-box">
+            <p class="intro-text">
+                Chào bạn, mình là <mark>Lê Nam Khánh</mark>, sinh viên lớp <strong>K70-IT6</strong> tại <strong>UET</strong>. 
+                Đây là hành trình mình khám phá và làm chủ các công cụ công nghệ số.
+            </p>
+            <p class="intro-text">
+                Mục tiêu của mình trong khóa học này là không chỉ nắm vững kỹ năng sử dụng AI mà còn xây dựng một 
+                <span class="highlight-blue">tư duy hệ thống</span> trong việc quản lý và sáng tạo nội dung số.
+            </p>
+            <p class="intro-text" style="color: var(--primary); font-weight: 500; margin-top: 2rem;">
+                <i class="fa-solid fa-route"></i> Portfolio này tổng hợp 6 cột mốc quan trọng trong quá trình rèn luyện của mình.
+            </p>
+        </div>
+    </section>
+
+    <section id="projects-1">
+        <h2 class="section-title">Các dự án thành phần (1 - 3)</h2>
+        <p style="color: var(--text-muted); margin-bottom: 2rem; margin-top: -2rem;">Từ Quản lý Dữ liệu đến Sáng tạo với Trí tuệ nhân tạo</p>
+        
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-icon"><i class="fa-regular fa-folder-open"></i></div>
+                <h3>Bài 1: Quản lý tệp tin</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;"><strong>Tư duy hệ thống:</strong> Mình đã xây dựng quy tắc đặt tên tệp khoa học để tối ưu hóa việc tìm kiếm.</p>
+                <p><strong>Quy tắc đặt tên:</strong></p>
+                <div class="rule-box">[Ngày]_[TênBài]_[PhiênBản]</div>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted);">Ví dụ: <code style="color: var(--primary);">20240521_BaiTap1_v1.docx</code></p>
+                <p style="margin-top: 1rem; color: var(--success); font-weight: 500;"><i class="fa-solid fa-circle-check"></i> Tiết kiệm 50% thời gian tìm kiếm tài liệu.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <h3>Bài 3: Kỹ nghệ Prompt</h3>
+                
+                <div style="margin-bottom: 1.2rem;">
+                    <h4 style="color: var(--primary); margin-bottom: 0.3rem;"><i class="fa-solid fa-bolt"></i> Tóm tắt MVC</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);"><strong>Cơ bản:</strong> "Tóm tắt mô hình MVC là gì."</p>
+                    <p style="font-size: 0.9rem;"><strong>Nâng cao:</strong> "Đóng vai kiến trúc sư phần mềm, tóm tắt MVC gồm: Định nghĩa, Luồng dữ liệu, và Ưu điểm trong Java."</p>
+                </div>
+
+                <div>
+                    <h4 style="color: var(--primary); margin-bottom: 0.3rem;"><i class="fa-solid fa-code"></i> Truy vấn SQL</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted);"><strong>Cơ bản:</strong> "Cho tôi câu hỏi ôn tập MySQL."</p>
+                    <p style="font-size: 0.9rem;"><strong>Nâng cao:</strong> "Dựa trên bảng SinhVien và Lop, tạo 3 câu hỏi thực hành từ dễ đến khó kèm giải thích chi tiết."</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 2rem;">
+            <div class="card-icon"><i class="fa-solid fa-magnifying-glass font-icon"></i></div>
+            <h3>Bài 2: Tìm kiếm học thuật</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;"><strong>Chủ đề nghiên cứu:</strong> <span style="color: var(--primary); font-weight: 600;">AI trong An ninh mạng</span>. Đánh giá nguồn tin uy tín:</p>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nguồn tài liệu</th>
+                            <th>Cơ quan xuất bản</th>
+                            <th>Độ tin cậy</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Sommer & Paxson (2010)</strong></td>
+                            <td>IEEE</td>
+                            <td><span class="badge high">Rất cao</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Buczak & Guven (2016)</strong></td>
+                            <td>IEEE</td>
+                            <td><span class="badge high">Rất cao</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Deep Learning Book</strong></td>
+                            <td>MIT Press</td>
+                            <td><span class="badge high">Cao</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>IBM Security Report</strong></td>
+                            <td>IBM</td>
+                            <td><span class="badge medium">Trung bình</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects-2">
+        <h2 class="section-title">Các dự án thành phần (4 - 6)</h2>
+        
+        <div class="card" style="margin-bottom: 2rem;">
+            <div class="card-icon"><i class="fa-solid fa-users"></i></div>
+            <h3 style="margin-bottom: 1.5rem;">Bài 4: Hợp tác trực tuyến</h3>
+            <div class="grid-3">
+                <div style="background: rgba(255,255,255,0.02); padding: 1.5rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.03);">
+                    <h4 style="color: #38bdf8; margin-bottom: 0.5rem;"><i class="fa-brands fa-trello"></i> Trello</h4>
+                    <p style="font-size: 0.95rem; color: var(--text-muted);">Quản lý tiến độ công việc theo dạng Kanban (To do - Done).</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.02); padding: 1.5rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.03);">
+                    <h4 style="color: #5865F2; margin-bottom: 0.5rem;"><i class="fa-brands fa-discord"></i> Discord</h4>
+                    <p style="font-size: 0.95rem; color: var(--text-muted);">Kênh giao tiếp chính, họp nhóm và thảo luận 24/7.</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.02); padding: 1.5rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.03);">
+                    <h4 style="color: #22c55e; margin-bottom: 0.5rem;"><i class="fa-custom fa-solid fa-briefcase"></i> Workspace</h4>
+                    <p style="font-size: 0.95rem; color: var(--text-muted);">Google Docs & Drive để soạn thảo và lưu trữ đồng bộ.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-brain"></i></div>
+                <h3>Bài 5: Sáng tạo với AI</h3>
+                <div class="ai-layout" style="grid-template-columns: 1fr;">
+                    <div>
+                        <h4 style="color: var(--primary); margin: 0.5rem 0;">Dự án: Kiến trúc xanh 2030</h4>
+                        <p style="font-size: 0.95rem; margin-bottom: 1rem;">
+                            Mình đã sử dụng <strong>Gemini</strong> để lên ý tưởng, <strong>Midjourney</strong> để tạo hình ảnh và <strong>Canva</strong> để hoàn thiện thiết kế.
+                        </p>
+                        <p style="color: var(--success); font-weight: 500;">
+                            <i class="fa-solid fa-bolt"></i> Kết quả: Một chiến dịch nội dung hoàn chỉnh chỉ trong 30% thời gian so với phương pháp truyền thống.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>Bài 6: Đạo đức và Trách nhiệm</h3>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.8rem; font-size: 0.95rem;">
+                    <li><i class="fa-solid fa-circle-check" style="color: var(--primary);"></i> <strong>Trung thực:</strong> Luôn khai báo rõ ràng phần nội dung có sự hỗ trợ của AI.</li>
+                    <li><i class="fa-solid fa-eye" style="color: var(--primary);"></i> <strong>Kiểm chứng:</strong> Tuyệt đối không tin 100% vào số liệu AI cung cấp; luôn đối chiếu nguồn uy tín.</li>
+                    <li><i class="fa-solid fa-user-gear" style="color: var(--primary);"></i> <strong>Chủ động:</strong> Bản thân người học phải là người đưa ra quyết định và chịu trách nhiệm cuối cùng.</li>
+                    <li><i class="fa-solid fa-lock" style="color: var(--primary);"></i> <strong>Bảo mật:</strong> Không chia sẻ dữ liệu nhạy cảm lên các nền văn tảng AI công cộng.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="efficiency">
+        <h2 class="section-title">Hiệu quả của các công cụ AI</h2>
+        <div class="analytics-box">
+            <div class="bar-group">
+                <div class="bar-label">
+                    <span>Lên ý tưởng (Gemini)</span>
+                    <span>95%</span>
+                </div>
+                <div class="bar-bg">
+                    <div class="bar-fill" style="width: 95%;"></div>
+                </div>
+            </div>
+
+            <div class="bar-group">
+                <div class="bar-label">
+                    <span>Thiết kế (AI Image)</span>
+                    <span>85%</span>
+                </div>
+                <div class="bar-bg">
+                    <div class="bar-fill" style="width: 85%;"></div>
+                </div>
+            </div>
+
+            <div class="bar-group">
+                <div class="bar-label">
+                    <span>Phân tích (Data)</span>
+                    <span>70%</span>
+                </div>
+                <div class="bar-bg">
+                    <div class="bar-fill" style="width: 70%;"></div>
+                </div>
+            </div>
+
+            <span class="chart-note">
+                <i class="fa-solid fa-arrow-trend-up"></i> Sử dụng AI giúp tăng tốc độ làm việc trung bình lên gấp 3 lần trong các tác vụ sáng tạo.
+            </span>
+        </div>
+
+        <div class="quote-section">
+            <p class="quote-text">
+                "AI không thay thế con người, nhưng những người biết sử dụng AI sẽ thay thế những người không biết."
+            </p>
+            <p class="quote-author">— Tổng kết hành trình của Lê Nam Khánh</p>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-container">
+            <h2>CẢM ƠN!</h2>
+            <p style="color: var(--text-muted);">Mọi thắc mắc về Portfolio xin vui lòng liên hệ:</p>
+            
+            <div class="contact-info">
+                <p>Họ và tên: <strong>Lê Nam Khánh</strong></p>
+                <p>Mã số sinh viên: <strong>25020217</strong></p>
+                <p>Đơn vị: <strong>Khoa Công nghệ Thông tin - UET</strong></p>
+            </div>
+
+            <footer>
+                <p>&copy; 2026 Lê Nam Khánh. All rights reserved.</p>
+            </footer>
+        </div>
+    </section>
+
+</body>
+</html>
